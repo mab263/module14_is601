@@ -50,3 +50,148 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .message.success { color: #047857; font-weight: 600; }
 .field-error:empty, .message:empty { display: none; }
 .hint { margin-top: 1rem; font-size: 0.9rem; }
+
+/* Dashboard layout */
+
+.dashboard {
+  max-width: 100%;
+}
+
+.dashboard > p {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.calculator-section,
+.calculations-section,
+.calculation-details {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
+.calculator-section h2,
+.calculations-section h2,
+.calculation-details h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.dashboard .field {
+  max-width: 28rem;
+}
+
+.dashboard select {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.25rem;
+  background: #ffffff;
+}
+
+.dashboard select:focus {
+  outline: 2px solid #2563eb;
+}
+
+.dashboard button + button {
+  margin-left: 0.5rem;
+}
+
+#cancel-edit-button,
+#close-details-button {
+  background: #6b7280;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#calculations-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+#calculations-table th,
+#calculations-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+#calculations-table th {
+  background: #f9fafb;
+}
+
+#calculations-table button {
+  margin: 0.15rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+#calculations-table .delete-button {
+  background: #b91c1c;
+}
+
+#calculations-table .edit-button {
+  background: #4b5563;
+}
+
+#calculations-table .read-button {
+  background: #047857;
+}
+
+#empty-message,
+#loading-message {
+  color: #6b7280;
+  margin-top: 1rem;
+}
+
+#details-content p {
+  margin: 0.5rem 0;
+}
+
+@media (max-width: 600px) {
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calculator-section,
+  .calculations-section,
+  .calculation-details {
+    padding: 1rem;
+  }
+}
+
+/* Dashboard width adjustment */
+
+body:has(.dashboard) .card {
+  max-width: 90rem;
+  width: calc(100% - 2rem);
+  margin: 2rem auto;
+}
+
+.dashboard {
+  width: 100%;
+}
+
+.dashboard .calculator-section {
+  max-width: 36rem;
+}
