@@ -3,6 +3,8 @@
 import os
 
 import pytest
+from app.auth import create_access_token
+from app.models import User
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
@@ -63,6 +65,29 @@ def api_client(db_engine, db_session):
     fastapi_app.dependency_overrides[get_db] = override_get_db
     yield TestClient(fastapi_app)
     fastapi_app.dependency_overrides.clear()
+    
+    
+@pytest.fixture
+def authenticated_client(api_client, db_session):
+    """Provide an API client authenticated as a test user."""
+
+    user = User(
+        username="testuser",
+        email="testuser@example.com",
+        password_hash="test-password-hash",
+    )
+
+    db_session.add(user)
+    db_session.commit()
+    db_session.refresh(user)
+
+    token = create_access_token(user.id)
+
+    api_client.headers.update({
+        "Authorization": f"Bearer {token}"
+    })
+
+    return api_client
 
 
 @pytest.fixture
